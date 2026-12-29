@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results."
+title: "Lean proofs for When is the determinant an isomorphism on a McKay critical group?"
+authors:
+  - given-names: New
+    family-names: Kingbol
+repository-code: "https://github.com/NewKingbol/mckay-determinant-isomorphisms"
+preferred-citation:
+  type: unpublished
+  title: "When is the determinant an isomorphism on a McKay critical group?"
+  authors:
+    - given-names: New
+      family-names: Kingbol
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/NewKingbol/mckay-determinant-isomorphisms/blob/main/paper/mckay-determinant-isomorphisms.pdf"

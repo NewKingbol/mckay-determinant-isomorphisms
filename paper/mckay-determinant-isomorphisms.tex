@@ -1,0 +1,1016 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[inner=30mm,outer=30mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,booktabs,tikz}
+\usepackage[hidelinks,pdfauthor={New Kingbol},pdftitle={When is the determinant an isomorphism on a McKay critical group?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE]{\small\textsc{New Kingbol}}
+\fancyhead[CO]{\small\textsc{The determinant on a McKay critical group}}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.2pt}
+\linespread{1.035}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\head}[1]{\par\bigskip\phantomsection\addcontentsline{toc}{section}{#1}\begin{center}\normalsize\bfseries #1\end{center}\nobreak}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SOg}{SO}
+\DeclareMathOperator{\Sz}{Sz}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gap}{\Delta}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries When is the determinant an isomorphism\\[3pt]
+on a McKay critical group?\par}
+\vspace{9pt}
+{\large\textsc{New Kingbol}\par}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}}
+\item\small\noindent\textbf{Abstract.}\enspace
+We classify the faithful complex representations of determinant one
+for which the critical group maps isomorphically onto the group of
+linear characters. The list consists, after removal of fixed vectors,
+of the natural representations of finite subgroups of $\SL_2(\CC)$
+and the rotation representations of the odd dihedral, tetrahedral
+and icosahedral groups. This answers a question of Benkart, Klivans
+and Reiner and establishes the completeness of Gaetz's list.
+The main step for elements of non-prime-power order is a common
+moving plane theorem. The complementary case uses character products
+at a single prime and the classification of finite groups whose
+elements have prime power order.
+\end{list}
+
+\head{1. Introduction}
+Let $G\ne 1$ be finite and let $V$ be a faithful complex representation
+of $G$ with $\det V=1$. Benkart, Klivans and Reiner constructed a
+surjection
+\[
+             \det\colon K(V)\longrightarrow
+           B=\operatorname{Hom}(G,\CC^\times)
+\]
+from the critical group of the McKay quiver. They asked when this
+surjection is an isomorphism \cite[Theorem 6.2 and Question 6.11]{bkr}.
+Their Theorem 6.13 gives the two-dimensional case. Gaetz determined
+the answer for rotation groups and asked if these examples exhaust
+all possibilities \cite[Theorem 8 and Question 2]{thesis}.
+
+\begin{thm}\label{main}
+Put $V_0=V/V^G$. The determinant is an isomorphism if and only if
+one of the following holds.
+\begin{enumerate}
+\item[\rm (i)] $\dim V_0=2$.
+\item[\rm (ii)] $V_0$ is the complexification of a three-dimensional
+rotation representation with image $D_{2n}$ of order $2n$ for odd
+$n\ge3$, $A_4$, or $A_5$.
+\end{enumerate}
+\end{thm}
+
+The statement concerns the image in a suitable basis. All faithful
+parametrizations of the indicated images are allowed, even when
+precomposition by an automorphism changes the character. For $G=1$
+both groups in the map are trivial.
+
+We use two consequences of injectivity. The first is that the square
+of the augmentation ideal lies in one principal ideal. This forces
+$\dim V-\tr V(g)$ to be a unit in the cyclotomic integers whenever $g$
+has order divisible by two distinct primes. The second is an equality for the
+product of these character differences on the conjugacy classes of
+$p$-elements, separately for each prime $p$.
+
+For the first consequence, the crucial passage is from one element
+to a pair. The moving planes of elements of non-prime-power order
+admit orthogonal projections in the image of $\ZZ[G]$. Integrality
+forces any two such projections to commute. The product of two
+suitable prime-order powers then shows that the planes coincide.
+This gives a faithful representation of degree two on which the
+determinant may initially be nontrivial. Comparison with the binary
+lift of its projective image removes this last difficulty.
+
+The local product is especially restrictive in the presence of a
+normal elementary abelian subgroup. It forces the nontrivial weights
+of that subgroup, in the essential odd-prime case, to form a single
+orbit of lines. The classification of groups with prime power
+element orders enters only after the solvable radical has disappeared.
+
+\head{2. Character products at one prime}
+Write $R=R_{\CC}(G)$, $J=\ker(\dim\colon R\to\ZZ)$, $d=\dim V$,
+$L=d\,1-[V]$, and
+\[
+       \gap(g)=d-\tr V(g),\qquad T(G)=|G|\,|G_{\ab}| .
+\]
+Choose an invariant Hermitian form. Then $\Re\gap(g)>0$ off the
+identity by faithfulness. We use the presentation
+\begin{equation}\label{presentation}
+                       K(V)=J/LR .
+\end{equation}
+Indeed multiplication by $L$ in the irreducible basis gives the
+transpose of the extended McKay--Cartan matrix in the row convention
+of \cite{bkr}. Removing the trivial coordinate identifies $J$ with
+the lattice in the reduced presentation. The omitted source column
+is redundant since $L\reg_G=0$ and the trivial multiplicity in the
+regular character is one.
+
+The determinant on virtual representations kills $LR$ and $J^2$ by
+the formula $\det(XY)=(\det X)^{\dim Y}(\det Y)^{\dim X}$. It is
+onto by the elements $\chi-1$ for $\chi\in B$. Gaetz's formula
+\cite[Theorem 3(i)]{gaetz} gives
+\begin{equation}\label{gaetz}
+        \prod_{[g]\ne[1]}|\gap(g)|=|G|\,|K(V)| .
+\end{equation}
+All class products in the sequel use one factor per conjugacy class.
+For completeness, the nonzero eigenvalues of multiplication by $L$
+are the $\gap(g)$, by the character table. Its right and left null
+vectors are both the primitive vector of irreducible dimensions,
+by the regular character and the dimension homomorphism. The
+adjugate is a scalar times the outer product of this vector with
+itself. Its trace is the product of the nonzero eigenvalues and the
+squared length of the vector is $|G|$. The trivial cofactor therefore
+has absolute value as in \eqref{gaetz}.
+
+Call $g$ \emph{mixed} if its order is divisible by at least two
+different primes. A \emph{packet} consists of the distinct classes of
+$g^a$ with $a$ prime to $\ord(g)$. These are the classes obtained by
+Galois conjugation of the character column. Thus the product of
+$\gap$ over a packet away from $1$ is a nonzero rational integer.
+
+\begin{lem}\label{local}
+Suppose the determinant is an isomorphism. Then $J^2\subseteq LR$.
+If a prime ideal above $\ell$ divides $\gap(g)$ for $g\ne1$, then
+$g$ has $\ell$-power order. In particular mixed elements have unit
+difference, and for every prime $p$
+\begin{equation}\label{pidentity}
+       \prod_{\substack{[g]\ne[1]\\ \ord(g)\text{ a power of }p}}
+                       |\gap(g)|=|G|_p\,|B|_p .
+\end{equation}
+Here $a_p$ denotes the $p$-part of a positive integer $a$.
+\end{lem}
+
+\begin{proof}
+The ideal inclusion follows from injectivity. Work in the integers
+of the cyclotomic field of the exponent of $G$. If $\gap(g)$ lies
+in a prime ideal $\mathfrak p$ above $\ell$, then $x(g)^2$ lies in
+$\mathfrak p$ for every $x\in J$. In particular all exterior powers
+of $V$ have traces at $g$ congruent to their dimensions. The
+characteristic polynomial reduces to $(X-1)^d$, so that every
+eigenvalue reduces to one. A root of unity of order prime to $\ell$
+can reduce to one only if it is one, since the corresponding
+polynomial $X^m-1$ remains separable. Taking the prime-to-$\ell$
+part of each eigenvalue proves the assertion by faithfulness.
+Taking absolute values of whole packet products in \eqref{gaetz}
+now gives \eqref{pidentity}, since $|K(V)|=|B|$.
+\end{proof}
+
+\head{3. Moving ranks}
+
+Put $U_g=\operatorname{im}(V(g)-I)$ and $r(g)=\dim U_g$. Every
+nonidentity element has $r(g)\ge2$ since the determinant is one.
+Define
+\[
+ b(g)=
+ \begin{cases}
+ p^{\,2/\varphi(p^a)}&\ord(g)=p^a,\ a\ge1,\\
+ 1&g\text{ mixed},
+ \end{cases}
+ \qquad M(G)=\prod_{[g]\ne[1]}b(g),
+\]
+where $\varphi$ is Euler's function.
+
+\begin{lem}\label{mean}
+For a nonidentity packet $\mathcal P$ containing $[g]$ one has
+\[
+ \left(\prod_{[h]\in\mathcal P}|\gap(h)|\right)^{1/|\mathcal P|}
+                    \ \ge\ \frac{r(g)}2\,b(g).
+\]
+If $r(g)=2$ equality holds. Consequently $M(G)\ge T(G)$ and
+injectivity together force $r(g)=2$ for every $g\ne1$. Injectivity
+alone forces $r(g)=2$ for every mixed $g$.
+\end{lem}
+
+\begin{proof}
+Let the moving eigenvalues be $\lambda_1,\ldots,\lambda_r$ of
+orders $m_1,\ldots,m_r$. For $a$ prime to $\ord(g)$,
+\[
+ |\gap(g^a)|\ge\Re\gap(g^a)
+      =\tfrac12\sum_{i=1}^r|1-\lambda_i^a|^2
+      \ge \tfrac r2\prod_{i=1}^r|1-\lambda_i^a|^{2/r}.
+\]
+Take geometric means over the units modulo $\ord(g)$. Each class in
+the packet occurs equally often, and each primitive $m_i$-th root
+occurs equally often in the $i$-th position. The resulting bound is
+\[
+                \frac r2\prod_{i=1}^r
+                   \Phi_{m_i}(1)^{2/(r\varphi(m_i))}.
+\]
+Here $\Phi_m$ denotes the cyclotomic polynomial. For $m>1$ its
+value at one is $p$ for a power of $p$ and one otherwise, as follows
+by induction from $\prod_{e\mid m,\ e>1}\Phi_e(1)=m$.
+For a $p$-element all $m_i$ are powers of $p$ dividing $\ord(g)$.
+This proves the bound. In rank two the eigenvalues are reciprocal
+and both have order $\ord(g)$, giving equality throughout.
+The last assertions follow by \eqref{gaetz} and Lemma~\ref{local},
+since the absolute packet product for a mixed element is one.
+\end{proof}
+
+Thus $M(G)$ depends only on the abstract group. In particular
+\begin{equation}\label{binary}
+       M(H)=T(H)\qquad\text{for every finite }H\le\SU(2)
+\end{equation}
+by \cite[Theorem 6.13]{bkr} and the natural two-dimensional
+representation.
+
+\begin{prop}\label{low}
+If all nonidentity moving ranks are two, then $\dim V_0\le3$.
+In dimension three $V_0$ has a real orthogonal form. For every finite
+rotation group $H\le\SOg(3)$ one has $M(H)\ge T(H)$, with equality
+precisely for cyclic groups and the groups in Theorem~\ref{main}(ii).
+\end{prop}
+
+\begin{proof}
+For $g,h\ne1$, if $U_g\cap U_h=0$, a vector $v$ fixed by $gh$ satisfies
+$(h-I)v=(g^{-1}-I)v\in U_h\cap U_g$ (we suppress $V$ in the action).
+Thus $\ker(gh-I)=(U_g+U_h)^\perp$, giving rank four. It follows that
+the planes meet pairwise.
+
+Suppose two planes are distinct. They span a three-space $E$ and
+meet in a line $F$. A plane outside $E$ meets both along $F$.
+If such a plane exists, every plane inside $E$ also contains $F$,
+by intersection with the outside plane. The common line is then
+invariant under $G$ by conjugation. Its character is faithful because
+$g$ fixes no nonzero vector in $U_g$ for $g\ne1$. This makes $G$
+cyclic, in which case the plane of a generator contains every
+moving plane, a contradiction. The span of all the planes is
+$(V^G)^\perp$, proving the dimension assertion.
+
+In dimension three the character is real since the two moving
+eigenvalues are reciprocal. By the Frobenius--Schur theorem, nonreal
+constituents occur in conjugate pairs and the only possible
+obstruction to a real form is a quaternionic irreducible of dimension
+two. Such a constituent preserves an alternating form, hence has
+determinant one. The remaining line would be trivial, contrary to
+the definition of $V_0$. An invariant real inner product gives the
+rotation representation.
+
+By the classical classification of finite rotation groups it remains
+to compute the following table. In its first row $C_n$ has order $n$.
+\[
+\begin{array}{lrr}
+\toprule
+ H&M(H)&T(H)\\
+\midrule
+ C_n&n^2&n^2\\
+ D_{2n},\ n\text{ odd},\ n\ge3&4n&4n\\
+ D_{2n},\ n\text{ even},\ n\ge2&32n&8n\\
+ A_4&36&36\\
+ S_4&96&48\\
+ A_5&60&60\\
+\bottomrule
+\end{array}
+\]
+For $C_n$ use $\prod_{j=1}^{n-1}|1-\exp(2\pi i j/n)|^2=n^2$.
+In the dihedral group the rotation subgroup contributes $n$ upon
+pairing inverses for odd $n$, and $2n$ for even $n$ because the
+central involution is unpaired. The other coset contributes one or
+two classes of involutions, each of weight four. The last three
+rows follow from the nonidentity class orders $(2,3,3)$,
+$(2,2,3,4)$ and $(2,3,5,5)$, respectively.
+\end{proof}
+
+By \eqref{gaetz} the cases in Theorem~\ref{main} now all give
+isomorphisms. Conversely it suffices to prove that injectivity
+forces all nonidentity moving ranks to be two.
+
+\head{4. A common plane for mixed elements}
+\begin{thm}\label{common}
+Suppose $G$ has a mixed element and $\gap(g)$ is an algebraic unit
+for every mixed $g$. Then all mixed elements move the same plane
+$U$. The plane is $G$-stable and the action of $G$ on $U$ is faithful.
+\end{thm}
+
+\begin{proof}
+Every mixed packet has absolute product one, so Lemma~\ref{mean}
+forces moving rank two on it. For a mixed element $g$ of order $m$
+the moving eigenvalues are therefore reciprocal primitive $m$-th roots. Since
+$\Phi_m(1)=1$, the orthogonal projection onto $U_g$ is
+\begin{equation}\label{projector}
+                     P_g=I-\Phi_m(V(g)).
+\end{equation}
+In particular $P_g$ belongs to the image of the integral group ring.
+
+For two mixed elements put $P=P_g$, $Q=P_h$. Each eigenvalue of
+$PQP$ is an algebraic integer. Indeed the same element of $\ZZ[G]$
+acting in the regular representation satisfies a monic integral
+polynomial which also annihilates its action on $V$. Moreover all
+conjugates of every eigenvalue lie in $[0,1]$. To see this, realize
+$V$ over a number field and apply an embedding, extended to the
+eigenvalues. In the conjugate representation choose a new invariant
+Hermitian form. Primitivity and multiplicities are preserved, so
+\eqref{projector} again gives orthogonal projections. Their compression
+is a positive contraction. The norm of a nonzero algebraic integer
+with all conjugates in $[0,1]$ forces every conjugate to be one.
+
+It follows that $(PQP)^2=PQP$. For $X=(I-P)QP$ we have
+$X^*X=PQP-(PQP)^2=0$, whence $QP=PQP=PQ$. All the projections
+therefore commute.
+
+Decompose $V$ into their simultaneous eigenspaces, using the full
+family of mixed elements. Conjugation permutes these spaces.
+Each mixed $g$ fixes $U_g^\perp$ pointwise and preserves $U_g$.
+The only possible nontrivial permutation on $U_g$ would interchange
+two lines. This has trace zero on the plane, so its determinant-one
+eigenvalues would be $i,-i$, contrary to mixed order. Thus $g$
+preserves every simultaneous eigenspace.
+
+If $U_g\ne U_h$, they are either disjoint orthogonal sums of
+eigenspaces or have exactly one simultaneous line in common. In the
+first case $g$ and $h$ have orthogonal supports. In the second they
+are diagonal on the three lines in their sum. In either case they
+commute. Choose powers of $g$ and $h$ of distinct prime orders.
+They retain their original planes, since both moving eigenvalues
+are primitive. The fixed space of their product is the intersection
+of their fixed spaces. Indeed, commuting elements of coprime orders
+are each powers of their product, by the Chinese remainder theorem.
+The product therefore has mixed
+order and moving rank $\dim(U_g+U_h)>2$, a contradiction.
+
+The common plane $U$ is invariant by conjugation. If the kernel on
+$U$ were nontrivial, take a prime-order element of the kernel and a
+power of a mixed element of a different prime order. They act on
+orthogonal summands and their product is mixed of rank greater than
+two. This proves faithfulness.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, line cap=round]
+\foreach \a/\b in {0/2.1,1.1/3.2} {
+ \draw[thick] (\a,0) rectangle (\b,0.65);
+}
+\fill[black!16] (1.11,.01) rectangle (2.09,.64);
+\draw[thin] (0,.80)--(0,.97)--(2.1,.97)--(2.1,.80);
+\draw[thin] (1.1,-.15)--(1.1,-.32)--(3.2,-.32)--(3.2,-.15);
+\node at (1.05,1.24) {$U_g$};
+\node at (2.15,-.61) {$U_h$};
+\foreach \a/\b in {.55/1,1.60/2,2.65/3} \node at (\a,.32) {$L_{\b}$};
+\draw[->,thick] (3.6,.325)--(5.25,.325) node[midway,above] {$g^a h^b$};
+\draw[thick] (5.65,0) rectangle (8.85,.65);
+\draw (6.75,0)--(6.75,.65) (7.75,0)--(7.75,.65);
+\foreach \a/\b in {6.20/1,7.25/2,8.30/3} \node at (\a,.32) {$L_{\b}$};
+\node at (7.25,1.05) {$U_{g^a h^b}$};
+\end{tikzpicture}
+\caption{The common-line case. Powers of distinct prime orders
+still move the middle line. Their product moves all three lines.}
+\end{figure}
+
+\head{5. Comparison with the binary lift}
+
+\begin{prop}\label{mixed}
+Under the hypotheses of Theorem~\ref{common}, $M(G)\ge T(G)$.
+\end{prop}
+
+\begin{proof}
+Identify $G$ with its image on the plane of Theorem~\ref{common},
+so $G\le\mathrm U(2)$. Let $H$ be its projective image in
+$\mathrm{PU}(2)\simeq\SOg(3)$. If $s$ is a nonidentity scalar of
+prime power order, choose a prime-order power $y$ of a mixed
+element with order prime to that of $s$. Both $y$ and $sy$ act
+trivially off $U$, the latter because it is mixed. Hence both
+have determinant one on $U$, and $s=\pm I$. Applying this to the
+primary parts shows that the scalar kernel is contained in
+$\{I,-I\}$. For trivial kernel Proposition~\ref{low} suffices.
+
+Suppose the kernel has order two. Let $\widetilde H$ be the full
+inverse image of $H$ in $\SU(2)$. Both groups have order $2|H|$.
+Lifts of a given projective element differ by a scalar, so the
+sets of commutators agree in $\mathrm U(2)$. In particular
+$T(G)=T(\widetilde H)$.
+
+Fix $h\in H$. The classes above $[h]$ correspond to the orbits of
+$C_H(h)$ on the two lifts of $h$, acting by conjugation through
+arbitrary lifts. Multiplication by a scalar taking one chosen lift
+in $\widetilde H$ to one in $G$ identifies the two fibres
+equivariantly. Thus their numbers of classes agree.
+
+Write $m=\ord(h)$. For $m=1$ the fibres agree, and for mixed $m$
+every lift has weight one. If $m$ is an odd prime power, the two
+lifts in each group have orders $m$ and $2m$, since their $m$-th
+powers have opposite signs. They are in distinct classes.
+If $m=2^a>1$, both lifts in $\widetilde H$ have order $2m$.
+Indeed the only involution of $\SU(2)$ is $-I$, and the
+$(m/2)$-th power still has nontrivial projective image. A lift in
+$G$ has order $m$ or $2m$ and hence has at least the weight of a
+lift in $\widetilde H$. Multiplication and \eqref{binary} give
+\[
+                   M(G)\ge M(\widetilde H)=T(\widetilde H)=T(G).
+\]
+\end{proof}
+
+\begin{cor}\label{quant}
+Suppose $G$ has a mixed element and $\gap(g)$ is an algebraic unit
+for every mixed $g$. Then
+\[
+        |\ker(\det\colon K(V)\to B)|\ \ge\
+                   \prod_{[g]\ne[1]}\frac{r(g)}2 .
+\]
+\end{cor}
+
+\begin{proof}
+The kernel order is the product in \eqref{gaetz} divided by $T(G)$.
+Multiplying Lemma~\ref{mean} over the packets gives the stated
+bound times $M(G)/T(G)$, which is at least one by
+Proposition~\ref{mixed}.
+\end{proof}
+
+For the rest of the classification assume that the determinant is
+injective. By Lemma~\ref{local} and Corollary~\ref{quant} the desired
+rank conclusion holds for groups with a mixed element. We may henceforth
+assume every nonidentity element has prime power order.
+
+\head{6. The case of a single prime}
+\begin{lem}\label{abel}
+For each odd prime $p$ the Sylow $p$-subgroup of $B$ is cyclic.
+The Sylow $2$-subgroup is cyclic or $C_2\times C_2$.
+\end{lem}
+
+This is the isomorphism case of the determinant-kernel bound
+in \cite[Theorem 1]{prior}. We include a proof in the appendix so
+that the argument only needs the three smallest obstructions.
+
+\begin{prop}\label{pgroups}
+If $G$ is a $p$-group, then $M(G)\ge T(G)$.
+\end{prop}
+
+\begin{proof}
+If $G_{\ab}$ is cyclic then $G$ is cyclic by the Frattini quotient,
+and Proposition~\ref{low} applies. By Lemma~\ref{abel} and abelian
+duality it remains to consider $G_{\ab}\simeq C_2^2$. For abelian
+$G$ this is $D_4$, already in the table.
+
+We show that a nonabelian $2$-group with this abelianization has
+a cyclic subgroup of index two. For order eight this follows from
+the existence of an element of order four. For larger groups choose
+a central subgroup $Z=\langle z\rangle$ of order two in $G'$,
+using the class equation on $G'$. Then $G/Z$ is nonabelian with
+the same abelianization. By induction it has a cyclic subgroup
+$A/Z$ of index two, of order $t=|G|/4\ge4$. Lift a generator to
+$a$. Since $Z$ is central, $A$ is abelian. If $A$ is noncyclic,
+then $A=\langle a\rangle\times Z$ with $\ord(a)=t$.
+For $b\notin A$ we have $bab^{-1}=a^c z^e$ with $c$ odd.
+The derived group is the image of the homomorphism
+$x\mapsto bxb^{-1}x^{-1}$ on $A$, since the quotient by that image
+is abelian. Thus it is generated by $a^{c-1}z^e$ and has order
+at most $t/2$, contradicting $|G'|=t$.
+
+Now let $A$ be cyclic of index two, of order $m$. Conjugation by
+$b\notin A$ fixes exactly two elements of $A$, since the same
+commutator homomorphism has image of order $m/2$. Hence classes
+in $A$ are pairs except at the identity and the unique involution.
+Their contribution to $M(G)$ is $2m$, by the cyclic product $m^2$
+and the unpaired weight four. In $bA$ each $A$-orbit is a coset
+of $G'$, and the two cosets are distinguished in $G_{\ab}$.
+Each element of $bA$ has square in $A$ fixed by its conjugation,
+so has order at most four and weight at least two. We conclude
+$M(G)\ge 8m=T(G)$.
+\end{proof}
+
+\head{7. A normal elementary abelian subgroup}
+Suppose $|G|$ has at least two prime divisors and $A\ne1$ is a
+normal elementary abelian $p$-subgroup. Write
+\[
+               V=W\oplus X,\qquad W=V^A,\quad X=W^\perp,
+               \qquad m=\dim X>0 .
+\]
+Thus $X$ is the sum of the nontrivial weight spaces for $A$.
+Fix $q\ne p$ dividing $|G|$, let $Q$ be a Sylow $q$-subgroup, put
+$b=|Q|$, and let $k$ count the nonidentity $q$-classes of $G$.
+
+\begin{lem}\label{budget}
+One has $|G|=p^a q$, with $Q$ cyclic of order $q$. If $q$ is odd,
+then $m=q$, $Q$ acts trivially on $W$, and either
+\[
+      k=2,\ q=3,\ |B|_q=3,\qquad\text{or}\qquad
+      k=1,\ |B|_q=1 .
+\]
+\end{lem}
+
+\begin{proof}
+Every nonidentity element of $Q$ acts without nonzero fixed points
+on $A$, since otherwise $G$ contains a mixed element. The same
+holds on the dual, by invertibility of the difference from the
+identity. Thus $Q$ permutes the nontrivial weights freely.
+In particular $b\mid m$, and the trace on $X$ of any nonidentity
+$q$-element is zero by conjugacy into $Q$. Taking real parts in
+$\gap$ and using \eqref{pidentity} gives
+\begin{equation}\label{budgeteq}
+              b^k\le m^k\le b\,|B|_q\le b^2 .
+\end{equation}
+
+The image of $Q$ in $G_{\ab}$ is its Sylow $q$-subgroup since the
+index of the image divides $[G:Q]$. If $k=2$, equality holds, so
+$Q$ injects into $G_{\ab}$.
+Distinct elements of $Q$ cannot be conjugate, whence $b-1=2$
+and $m=b=3$. If $k=1$, all nonidentity elements of $Q$ have
+order $q$. Every abelian subgroup of $Q$ is cyclic. Indeed, on
+extending the field of $A$ to an algebraic closure, a common
+eigenline gives a faithful character of that subgroup by the
+fixed point condition. A central element of order $q$ together
+with any element outside its subgroup would contradict this fact.
+Thus $Q=C_q$. For odd $q$ a generator is conjugate to its square,
+so $|B|_q=1$ and $m=q$. In both odd cases equality in the middle
+bound of \eqref{budgeteq} gives $\Re\tr(g|_W)=\dim W$ for $g\in Q$,
+forcing the action on $W$ to be trivial.
+
+The same $m$ is divisible by every Sylow order away from $p$.
+If one such prime is odd then $m=q$, leaving no other. Otherwise
+the only other prime is two. This proves the lemma.
+\end{proof}
+
+\begin{prop}\label{inversion}
+If $q=2$, then $G$ is dihedral with a cyclic subgroup of odd order
+and index two.
+\end{prop}
+
+\begin{proof}
+The Sylow $p$-subgroup $P$ is normal of index two. Conjugation
+$\sigma$ by the involution of $Q$ is fixed point free on
+$P\setminus\{1\}$. Thus $x\mapsto x^{-1}\sigma(x)$ is injective
+and hence onto. Its values are inverted by $\sigma$, so $P$ is
+abelian and $\sigma$ is inversion. In particular $G'=P$.
+
+The nonidentity classes inside $P$ are inverse pairs. Applying
+\eqref{pidentity} and then squaring gives
+\[
+                \prod_{x\in P\setminus\{1\}}|\gap(x)|=|P|^2 .
+\]
+Here $|\gap(x)|=|\gap(x^{-1})|$. The restriction to $P$ is
+faithful of determinant one and by \eqref{gaetz} its determinant
+map is an isomorphism. The abelian case of Koplewitz
+\cite[Proposition 6.19]{bkr}, or Lemma~\ref{abel} applied to $P$,
+implies that $P$ is cyclic.
+\end{proof}
+
+\head{8. The action on an odd prime number of lines}
+
+Assume $q$ is odd. By Lemma~\ref{budget} the nontrivial $A$-weights
+form one $Q$-orbit of size $q$, each with multiplicity one. Let $D$
+be the kernel of the permutation action on these lines.
+
+\begin{lem}\label{affine}
+The action on $X$ is faithful and $D$ is a nontrivial abelian
+$p$-group of diagonal matrices of determinant one on $X$. It acts
+trivially on $W$. In a suitable labelling of the lines by $\FF_q$,
+the permutation group $G/D$ consists of
+\[
+           z\longmapsto az+b,\qquad a\in E\le\FF_q^\times,\quad
+                                  b\in\FF_q .
+\]
+For $k=2$ one has $E=1$. For $k=1$ one has $E=\FF_q^\times$ and
+$p=2$.
+\end{lem}
+
+\begin{proof}
+The weights separate $A$ by faithfulness, so $D=C_G(A)$.
+It contains $A$ and is a $p$-group since $G$ has no mixed elements.
+The kernel on $X$ lies in $D$ and commutes with $Q$ on $V$, since
+$Q$ fixes $W$ pointwise. It is therefore trivial. Thus $D$ is
+abelian and diagonal on $X$. For a generator of $Q$ the commutator
+map on $D$ is injective and hence surjective. This proves
+$[D,Q]=D$, so $D$ acts trivially on $W$ and has determinant one on $X$.
+
+By Burnside's two-prime theorem $G$ is solvable. The faithful
+transitive permutation group $G/D$ has a minimal nontrivial normal
+subgroup which is elementary abelian. Its orbits have equal sizes,
+so it is transitive by primality of $q$. An abelian transitive
+permutation group is regular, since a point stabilizer fixes every
+point. This subgroup therefore has order $q$ and is the image of $Q$.
+Its normalizer in the symmetric group is the affine group, giving
+the displayed description.
+
+If $E\ne1$, every translation is a commutator in $G/D$, so the
+$q$-part of $|G_{\ab}|$ is one, as $D$ is a $p$-group. This rules
+out $E\ne1$ when $k=2$. If $k=1$, all nonzero translations are
+conjugate, forcing $|E|=q-1$. As this is a power of $p$ and is
+even, $p=2$.
+\end{proof}
+
+\begin{prop}\label{threecase}
+If $k=2$, then $G\simeq A_4$.
+\end{prop}
+
+\begin{proof}
+We have $q=3$, $G=D\rtimes Q$, $G'=D$, and $Q$ acts freely on
+$D\setminus\{1\}$. The local identity \eqref{pidentity} becomes
+\begin{equation}\label{cube}
+             \prod_{x\in D\setminus\{1\}}|\gap(x)|=|D|^3 ,
+\end{equation}
+since the classes there have size three. The determinant condition
+on the three diagonal entries embeds $D$ in a product of two cyclic
+groups.
+
+Suppose first that $D$ is cyclic of order $s$. The three characters
+on the lines have equal order by transitivity and so are all faithful.
+The free action of $Q$ on the subgroup of order $p$ gives $3\mid p-1$,
+whence $s\ge7$. Apply Lemma~\ref{mean} to $V|_D$, using moving rank
+three everywhere off the identity. The product in \eqref{cube} is at
+least $(3/2)^{s-1}s^2>s^3$, since $(3/2)^6>7$ and the inequality
+persists by induction.
+
+Otherwise write $D=C_{p^a}\times C_{p^b}$ with $a\ge b\ge1$. The
+number $h$ of nontrivial cyclic subgroups is
+\[
+       h=(p+1)(1+p+\cdots+p^{b-1})+(a-b)p^b.
+\]
+Indeed for order $p^j$ divide the number of elements of that order
+by $\varphi(p^j)$, giving $(p+1)p^{j-1}$ for $j\le b$ and $p^b$
+thereafter. Each cyclic subgroup contributes $p^2$ through its
+generators to $M(D)$. Applying Lemma~\ref{mean} to $V|_D$ in
+\eqref{cube} gives $p^{2h}\le p^{3(a+b)}$, hence $2h\le3(a+b)$.
+But $h\ge3b+2(a-b)$, strictly if $p>2$ or $b>1$. The only remaining
+possibility is $p=2$, $a=b=1$. The action of $C_3$ cycles the three
+nonidentity elements, giving $A_4$.
+\end{proof}
+
+\begin{prop}\label{full}
+The case $k=1$ with $q$ odd is impossible.
+\end{prop}
+
+\begin{proof}
+Here $p=2$. Write $t=\exp D$ and choose a primitive $t$-th root of
+unity. Using its exponents on the $q$ lines identifies $D$ with an
+additive subgroup of
+\[
+           Y_t=\left\{(u_z)_{z\in\FF_q}\in(\ZZ/t\ZZ)^q:
+                              \sum_z u_z=0\right\}.
+\]
+Conjugation acts on the diagonal entries by the full affine group.
+We claim $D=Y_t$. The image modulo two is nonzero by the definition
+of the exponent. Over an algebraic closure of $\FF_2$, translations
+split $Y_2$ into the $q-1$ distinct nontrivial character lines of
+$C_q$, and the multipliers act transitively on them. This proves
+irreducibility, so $D+2Y_t=Y_t$ (use the first $q-1$ coordinates
+as free coordinates). Iterating and using $tY_t=0$ proves the claim.
+
+If $4\mid t$, take the diagonal with entries $i,i,-1$ and all
+remaining entries one. Its character difference is $4-2i$, of
+norm $20$ in $\QQ(i)$. A prime above five divides the difference
+also in the larger cyclotomic field, contrary to Lemma~\ref{local}.
+Hence $t=2$. If $q\ge7$, the diagonal with six negative signs gives
+difference $12$, again impossible.
+
+For $q=3,5$, we have $|D|=2^{q-1}$ and $|B|_2=q-1$ since
+$D=[D,Q]$ and the abelianization of the full affine group is the
+multiplier group. Each of the $q-2$ nonidentity multipliers gives
+a permutation $z\mapsto az$ fixing just one line. Any lift is a
+$2$-element since its order modulo $D$ and $|D|$ are powers of two.
+On $X$ its trace is the eigenvalue on the fixed line, a scalar of
+absolute value one. Multiplication by an element of $D$
+changing the sign on that line and one other line negates this trace
+and leaves the trace on $W$ unchanged. We obtain two different
+classes, each with $\Re\gap\ge q-1$ and at least one with strict
+inequality. Different multipliers give disjoint classes by the
+abelian quotient.
+
+Every $2$-element outside $D$ projects to an affine permutation
+conjugate to such a multiplier and hence has the same lower bound
+$q-1$. Nonidentity elements of $D$ have at least two negative signs,
+so contribute at least four. For $q=5$ the product in
+\eqref{pidentity} is greater than $4^6>2^4\cdot4^2$.
+For $q=3$ it is greater than $2^2\cdot4=2^2\cdot2^2$, using one
+class in $D$. Both contradict \eqref{pidentity}.
+\end{proof}
+
+\head{9. Groups with trivial solvable radical}
+
+A nontrivial solvable radical contains a nontrivial elementary
+abelian normal subgroup of $G$, by taking a minimal normal subgroup
+inside it. We may thus assume that the radical is trivial. We use
+the classification of groups with prime power element orders
+\cite{dw}, in the form of \cite[Theorem 3.1]{ge}. The cases with
+two prime divisors are solvable by Burnside's theorem. The cases
+with nontrivial normal $2$-subgroup have already been treated.
+The remaining list is
+\begin{equation}\label{list}
+ \PSL_2(s)\ (s=5,7,8,9,17),\quad \PSL_3(4),\quad
+                 \Sz(8),\quad \Sz(32),\quad M_{10}.
+\end{equation}
+These groups are simple except for $M_{10}$. We will only need
+small subgroups in their natural actions.
+
+\begin{prop}\label{residual}
+Of the groups in \eqref{list} only $\PSL_2(5)\simeq A_5$ can
+satisfy the isomorphism condition.
+\end{prop}
+
+\begin{proof}
+Throughout, unused whole packets contribute at least one by
+Lemma~\ref{mean}. Whenever we retain only some classes in a packet,
+we give a bound valid also for the other classes in it.
+
+\smallskip
+\noindent\emph{The groups $\PSL_2(s)$.}
+In the action on the projective line, the translations form a group
+isomorphic to $(\FF_s,+)$. The split torus of square multipliers
+has order $e=(s-1)/\gcd(2,s-1)$ and acts freely on the nontrivial
+translation characters. At least one such character occurs by
+faithfulness. For a nonidentity torus element, an entire orbit
+of $e$ weight spaces is permuted without fixed spaces, so
+$\Re\gap\ge e$ for every such element.
+
+For $s=7$ instead take the translations themselves. There are two
+nonidentity classes, since a conjugating element must preserve
+their unique fixed point at infinity and the multipliers are
+squares. The orbit of any occurring nontrivial weight corresponds
+to three of the six nonzero residues, the remaining three being
+their negatives. The real part of the sum of these three roots at
+a nonzero translation is $-1/2$, since all six sum to $-1$.
+Hence $\Re\gap\ge 7/2$ on each class and the product exceeds
+$|G|_7=7$.
+
+For $s=8$ a generator $u$ of the split torus and $u^2$ are in
+different classes. A conjugator must preserve the unordered pair
+of fixed points and can only preserve or invert the multiplier.
+The product is at least $7^2>7=|G|_7$.
+For $s=9,17$ take elements of orders two and four in the split
+torus. The products are at least $4^2$ and $8^2$, respectively,
+whereas $|G|_2$ is $8$ and $16$ by
+$|\PSL_2(s)|=s(s^2-1)/\gcd(2,s-1)$. In each case
+\eqref{pidentity} fails.
+
+\smallskip
+\noindent\emph{The group $M_{10}$.}
+Use the twisted fractional linear model $M(9)$
+\cite[p.~4]{ehs}. It contains the perfect group $\PSL_2(9)$ with
+index two, so $|G|_2|B|_2=32$. Its subgroup already gives the
+two preceding bounds of four for elements of orders two and four.
+For a generator $\omega$ of $\FF_9^\times$, the transformation
+$h(z)=\omega/z^3$ belongs to the twisted coset since $-\omega$
+is a nonsquare. Its square is $z\mapsto\omega^{-2}z$, a generator
+of the split torus. Thus $h$ has order eight. A four-cycle of
+translation weight spaces for $h^2$ has fixed space of dimension
+at most the dimension of one of them. Hence $r(h)\ge r(h^2)\ge3$.
+The geometric mean on its packet is at least
+$3\sqrt{2}/2>2$ by Lemma~\ref{mean}. Together the three orders
+give a product greater than $32$.
+
+\smallskip
+\noindent\emph{The group $\PSL_3(4)$.}
+The elementary abelian subgroup
+$I+\FF_4 E_{12}+\FF_4 E_{13}$ injects into the projective group.
+The lower block $\SL_2(4)$ is transitive on its fifteen nontrivial
+characters, by the trace pairing with the dual two-space over
+$\FF_4$. They all occur. For $u=I+E_{13}$ eight characters take
+the value $-1$, so $r(u)\ge8$ and $\gap(u)\ge16$.
+The element $v=I+E_{12}+E_{23}$ has square $u$. On the negative
+eigenspace of $u$ the eigenvalues of $v$ are $\pm i$, whence
+$\Re\gap(v)\ge8$, also for its inverse. The product exceeds
+$|G|_2=4^3$.
+
+\smallskip
+\noindent\emph{The Suzuki groups.}
+Write $s=2^{2j+1}\in\{8,32\}$, $\theta=2^{j+1}$. In the standard
+model \cite[pp.~4--5]{dj} the Sylow $2$-subgroup $P$ has law
+\[
+       (a,b)(c,d)=(a+c,b+d+ac^\theta),\qquad a,b,c,d\in\FF_s .
+\]
+Its centre $Z=\{(0,b)\}$ is acted on transitively away from zero by
+the torus, via multiplication by $\lambda^{1+\theta}$ for
+$\lambda\in\FF_s^\times$. Indeed $\gcd(1+\theta,s-1)=1$, since
+$\theta^2\equiv2\bmod(s-1)$. The group $P$ is nonabelian by the
+displayed law and $P/Z$ is abelian, so transitivity gives $P'=Z$.
+All nontrivial $Z$-weights occur by faithfulness and the same torus
+action on the dual. Their multiplicities are at least two, since
+each weight space is $P$-invariant and any one-dimensional
+representation kills $P'$.
+
+For $u=(0,1)$ exactly $s/2$ weights are negative. Hence
+$r(u)\ge s$ and $\gap(u)\ge2s$. Since $v=(1,0)$ has square $u$,
+again $\Re\gap(v)\ge s$, also for its inverse. The two orders
+give at least $2s^2>|G|_2$. This leaves only $\PSL_2(5)$, for
+which the rotation representation realizes equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Sufficiency follows from \eqref{binary}, Proposition~\ref{low}
+and \eqref{gaetz}. For necessity Propositions~\ref{mixed} and
+\ref{pgroups} give $M(G)\ge T(G)$ whenever there is a mixed
+element or $G$ has prime power order. In the remaining cases
+Propositions~\ref{inversion}, \ref{threecase}, \ref{full} and
+\ref{residual} leave only odd dihedral groups, $A_4$ and $A_5$.
+For these $M(G)=T(G)$. Lemma~\ref{mean} therefore forces moving
+rank two everywhere off the identity. Proposition~\ref{low} gives
+the asserted alternatives, since a cyclic group has only one
+moving plane in this situation.
+\end{proof}
+
+\head{Appendix. Three obstructions in the character group}
+
+We give the part of the orbit argument of \cite{prior} needed for
+Lemma~\ref{abel}. By the structure theorem for finite abelian groups
+it suffices to exclude the subgroups
+\begin{equation}\label{bad}
+        C_p^2\ (p\text{ odd}),\qquad C_4\times C_2,\qquad C_2^3
+\end{equation}
+of $B$. Let $H$ be one of these groups, with $p=2$ for the last
+two cases. For $\alpha,\beta\in H$ our hypothesis $J^2\subseteq LR$
+gives an integral virtual character $w$ with
+\begin{equation}\label{mult}
+                     Lw=(\alpha-1)(\beta-1).
+\end{equation}
+It is unique up to multiples of $\reg_G$ because $L$ vanishes
+precisely at the identity.
+
+\smallskip
+\noindent\emph{Orbit restrictions.}
+Let $H$ act on the irreducible characters by twisting. Choose one
+representative $\rho$ in each orbit, taking $1$ on its own orbit.
+Write $S=S_\rho$ for its stabilizer, $d_\rho=\dim\rho$, and
+$w_\rho\in\ZZ[H/S]$ for the coefficient vector on that orbit.
+We have $|S|\mid d_\rho^2$. Indeed on restriction to
+$T_0=\bigcap_{h\in H}\ker h$ the irreducible constituents form a
+single conjugacy orbit of size $f$ with common multiplicity $e$,
+since each orbit sum of isotypic spaces is $G$-invariant. Thus
+$ef\mid d_\rho$. As $H$ is the full character group of $G/T_0$,
+Frobenius reciprocity yields
+\[
+ e^2 f=\langle\rho|_{T_0},\rho|_{T_0}\rangle_{T_0}
+       =\sum_{h\in H}\langle\rho,h\rho\rangle_G=|S|.
+\]
+In particular $p\mid d_\rho$ on nonfree orbits.
+
+For $u=\alpha$ or $\beta$, put $C=\langle u\rangle$. On $\ker u$
+equation \eqref{mult} gives $w|_{\ker u}=c_u\reg_{\ker u}$ with
+$c_u=(\dim w)|C|/|G|\in\ZZ$, by the trivial multiplicity.
+For a subgroup or quotient $F$ write $N_F=\sum_{v\in F}v$.
+The projection of $w_\rho$ to $\ZZ[H/SC]$ and its augmentation are
+\begin{equation}\label{projection}
+      \overline w_\rho=\frac{c_ud_\rho}{|S\cap C|}N_{H/SC},
+ \qquad \operatorname{aug}(w_\rho)=\frac{c_ud_\rho|H|}{|S|\,|C|}.
+\end{equation}
+Indeed the inner product of the restrictions of $w$ and $h\rho$
+to $\ker u$ equals $c_ud_\rho$. It also equals the sum of the
+coefficients of $vh\rho$ for $v\in C$, each orbit entry being
+counted $|S\cap C|$ times.
+
+\smallskip
+\noindent\emph{Quadratic coefficients.}
+Reduce modulo $p$. In $\FF_p[H]$ use variables $x=\chi-1$,
+$y=\psi-1$ and, when needed, $z=\eta-1$ for cyclic generators.
+Their powers at the respective cyclic orders vanish, giving the
+truncated polynomial presentation. Write $\mathfrak a$ for its
+augmentation ideal or the corresponding ideal of a quotient.
+For a cyclic subgroup of order $b$ generated by $v$ its norm is
+$(v-1)^{b-1}$. For a direct product of cyclic groups multiply
+their norms. Degree bounds from below here refer to the least total
+degree of a nonzero term, with value $+\infty$ for zero.
+
+Let $\sigma$ be the identity or specialization at $y=0$ and
+$\lambda$ extraction of a specified quadratic monomial. Define
+\[
+       F(a)=\sum_{\rho\ \mathrm{free}}d_\rho\,\lambda(\sigma a_\rho).
+\]
+We claim $F(Lw)=0$ whenever
+\begin{align}
+ \sigma w_\rho&\in\mathfrak a^2 &&(S=1),\label{free}\\
+ \sigma(N_S\widetilde w_\rho)&\in\mathfrak a^3 &&(S\ne1),\label{nonfree}
+\end{align}
+where $\widetilde w_\rho$ is any lift to $\FF_p[H]$.
+For a free target orbit $\tau$, the coefficients $A_{\tau\rho}$
+of $L\rho$ there are constant on $S$-cosets, so are a multiple
+of $N_S$. Thus \eqref{nonfree} kills the contribution from every
+nonfree source. The product with $N_S$ is independent of the lift.
+For a free source \eqref{free} leaves only the constant term of
+$\sigma A_{\tau\rho}$ multiplying the quadratic coefficient of
+$\sigma w_\rho$. But
+\[
+   \sum_{\tau\ \mathrm{free}}d_\tau\operatorname{aug}(A_{\tau\rho})
+       =\dim(L\rho)=0\quad\text{in }\FF_p
+\]
+because the omitted dimensions are divisible by $p$. This proves
+the claim.
+
+\begin{proof}[Proof of Lemma~\ref{abel}]
+In each of the three cases we choose \eqref{mult} and the coefficient
+so that $F(Lw)=1$ on the orbit of $1$. We verify
+\eqref{free}--\eqref{nonfree} to obtain a contradiction.
+
+\smallskip
+\noindent\emph{The group $C_p^2$ for odd $p$.}
+Use $\alpha=\chi$, $\beta=\psi$, and extract $xy$.
+On a free orbit setting $x=0$ or $y=0$ in \eqref{projection}
+gives multiples of $y^{p-1}$ or $x^{p-1}$, respectively. This
+removes all terms below degree two. For $S=H$ the norm has degree
+$2(p-1)$. For $|S|=p$ its degree is at least $p-1$ and the
+augmentation of $w_\rho$ is zero modulo $p$ by \eqref{projection},
+giving the required degree three.
+
+\smallskip
+\noindent\emph{The group $C_4\times C_2$.}
+Let $\chi$ have order four, choose $\alpha=\chi$ and
+$\beta=\chi\psi$, set $y=0$ and extract $x^2$. On a free orbit
+write $w_\rho=a+bx+cy\bmod\mathfrak a^2$. The substitutions
+$\chi=1$ and $\chi=\psi^{-1}$ give the same multiple of $y$
+by \eqref{projection}, since $c_\alpha=c_\beta$. Thus $a=b=0$.
+If $S\ne1$ projects noninjectively to $\langle\chi\rangle$ its
+norm specializes to zero. Otherwise its norm specializes to $x^3$
+or $x^2$ according as $|S|=4$ or $2$. In the latter case
+\eqref{projection} gives even augmentation since $2\mid d_\rho$.
+
+\smallskip
+\noindent\emph{The group $C_2^3$.}
+Use $\alpha=\chi$, $\beta=\psi$ and extract $xy$.
+On a free orbit the projections give multiples of $yz$ and $xz$.
+For $S=H$ the norm has degree three. For $|S|=4$ it has degree
+at least two and the augmentation in \eqref{projection} is even.
+
+Suppose $|S|=2$. It suffices to show $w_\rho\in\mathfrak a^2$
+in $\FF_2[H/S]$, since we can then take a lift in $\mathfrak a^2$.
+If $S$ is generated by $\alpha$ or $\beta$, the corresponding
+projection in \eqref{projection} is the identity and the quotient
+norm has degree two. Otherwise both projections vanish modulo two
+since $d_\rho$ is even. Thus the constant term vanishes and the
+linear part lies in the intersection of the two directions
+$\alpha-1$ and $\beta-1$ modulo $\mathfrak a^2$ in the quotient.
+These directions are independent unless $S=\langle\chi\psi\rangle$.
+
+For this last stabilizer take $Lw_1=x(\psi\eta-1)$ and
+$Lw_2=x(\eta-1)$. In each pair the directions are independent
+modulo $S$, so both orbit coefficients lie in $\mathfrak a^2$.
+Since $w-w_1+\psi w_2$ is a multiple of $\reg_G$ and every regular
+coefficient on this orbit is even, the same follows for $w_\rho$.
+This completes the three exclusions.
+\end{proof}
+
+\bigskip
+{\small\noindent\textbf{Formal verification.}
+The accompanying Lean file verifies the norm implication in
+Section~4 given the bounds on the conjugates, the commutation of
+self-adjoint projections given idempotence of the compression,
+the fixed set identity for commuting elements of coprime orders,
+and three numerical implications in Sections~7 and 8. The
+classification and the representation-theoretic arguments are
+proved in the text.\par}
+\smallskip
+{\small\noindent\textbf{AI assistance.}
+OpenAI Codex (model \texttt{gpt-6.3-astra}) assisted with the proofs,
+the manuscript and the Lean formalization.\par}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{bkr}
+G. Benkart, C. Klivans and V. Reiner,
+\href{https://doi.org/10.1007/s00209-017-2034-5}{Chip firing on Dynkin diagrams and McKay quivers},
+\textit{Math. Z.} \textbf{290} (2018), 615--648.
+Numbering follows \href{https://arxiv.org/abs/1601.06849v2}{arXiv:1601.06849v2}.
+\bibitem{dw}
+A. L. Delgado and Y.-F. Wu,
+\href{https://doi.org/10.1215/ijm/1258130990}{On locally finite groups in which every element has prime power order},
+\textit{Illinois J. Math.} \textbf{46} (2002), 885--891.
+\bibitem{dj}
+M. Downs and G. A. Jones,
+\href{https://arxiv.org/abs/1404.5470}{The M\"obius function of the Suzuki groups, with applications to enumeration},
+arXiv:1404.5470, 2014.
+\bibitem{ehs}
+G. Erskine, K. Hri\v{n}\'akov\'a and J. \v{S}ir\'a\v{n},
+\href{https://arxiv.org/abs/1701.05781}{Orientably-regular maps on twisted linear fractional groups},
+arXiv:1701.05781, 2017.
+\bibitem{thesis}
+C. Gaetz,
+\href{https://www-users.cse.umn.edu/~reiner/HonorsTheses/Gaetz_thesis.pdf}{Critical groups of McKay-Cartan matrices},
+honors thesis, University of Minnesota, 2016.
+\bibitem{gaetz}
+C. Gaetz,
+\href{https://doi.org/10.1016/j.laa.2016.07.001}{Critical groups of group representations},
+\textit{Linear Algebra Appl.} \textbf{508} (2016), 91--99.
+\bibitem{ge}
+\.I. \c{S}. G\"ulo\u{g}lu and G. Ercan,
+\href{https://doi.org/10.1080/00927872.2023.2172180}{Commuting graph of a group action with few edges},
+\textit{Comm. Algebra} \textbf{51} (2023), 2791--2810.
+See \href{https://arxiv.org/abs/2207.03193}{arXiv:2207.03193}, Theorem 3.1.
+\bibitem{prior}
+N. Kingbol,
+\href{https://github.com/NewKingbol/determinant-quotients-of-critical-groups}{Determinant quotients of critical groups and moments on Cayley graphs},
+preprint, 2026.
+\end{thebibliography}
+\end{document}
